@@ -7,14 +7,15 @@ from constants import (
 from player import Player
 from level import LevelManager
 from entities import TileRenderer, update_animation
+from font_utils import render_text, get_text_size
 
 pygame.init()
 pygame.font.init()
 
-FONT_SMALL = pygame.font.Font(None, 24)
-FONT_MEDIUM = pygame.font.Font(None, 36)
-FONT_LARGE = pygame.font.Font(None, 48)
-FONT_TITLE = pygame.font.Font(None, 64)
+FONT_SIZE_SMALL = 24
+FONT_SIZE_MEDIUM = 36
+FONT_SIZE_LARGE = 48
+FONT_SIZE_TITLE = 64
 
 class Game:
     STATE_MENU = 0
@@ -166,7 +167,7 @@ class Game:
         pygame.display.flip()
         
     def render_menu(self):
-        title_text = FONT_TITLE.render("变色史莱姆迷宫", True, WHITE)
+        title_text = render_text("变色史莱姆迷宫", FONT_SIZE_TITLE, WHITE, bold=True)
         title_rect = title_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 4))
         self.screen.blit(title_text, title_rect)
         
@@ -183,9 +184,9 @@ class Game:
         y_offset = SCREEN_HEIGHT // 3 + 50
         for line in instructions:
             if line:
-                text = FONT_SMALL.render(line, True, GRAY)
+                text = render_text(line, FONT_SIZE_SMALL, GRAY)
             else:
-                text = FONT_SMALL.render("", True, GRAY)
+                text = render_text("", FONT_SIZE_SMALL, GRAY)
             text_rect = text.get_rect(center=(SCREEN_WIDTH // 2, y_offset))
             self.screen.blit(text, text_rect)
             y_offset += 30
@@ -195,7 +196,7 @@ class Game:
         for i, (color_name, color_rgb) in enumerate(COLOR_NAMES.items()):
             x = SCREEN_WIDTH // 2 - 120 + i * 80
             pygame.draw.circle(self.screen, color_rgb, (x, preview_y), 15)
-            name_text = FONT_SMALL.render(color_names[i], True, GRAY)
+            name_text = render_text(color_names[i], FONT_SIZE_SMALL, GRAY)
             name_rect = name_text.get_rect(center=(x, preview_y + 30))
             self.screen.blit(name_text, name_rect)
             
@@ -213,28 +214,28 @@ class Game:
         
     def render_hud(self):
         level_name = self.level_manager.get_name()
-        text = FONT_MEDIUM.render(level_name, True, WHITE)
+        text = render_text(level_name, FONT_SIZE_MEDIUM, WHITE)
         self.screen.blit(text, (20, 15))
         
         level_num = f"第 {self.level_manager.get_current_level_number()} / {self.level_manager.get_total_levels()} 关"
-        num_text = FONT_SMALL.render(level_num, True, GRAY)
+        num_text = render_text(level_num, FONT_SIZE_SMALL, GRAY)
         self.screen.blit(num_text, (20, 55))
         
         if self.player:
-            color_text = FONT_MEDIUM.render(f"当前颜色：", True, WHITE)
+            color_text = render_text("当前颜色：", FONT_SIZE_MEDIUM, WHITE)
             self.screen.blit(color_text, (SCREEN_WIDTH - 250, 15))
             
             color_rgb = self.player.get_rgb_color()
             pygame.draw.circle(self.screen, color_rgb, (SCREEN_WIDTH - 50, 30), 18)
             
-        time_text = FONT_MEDIUM.render(f"剩余时间：{int(self.time_remaining)}s", True, WHITE)
+        time_text = render_text(f"剩余时间：{int(self.time_remaining)}s", FONT_SIZE_MEDIUM, WHITE)
         if self.time_remaining < 10:
-            time_text = FONT_MEDIUM.render(f"剩余时间：{int(self.time_remaining)}s", True, (255, 100, 100))
+            time_text = render_text(f"剩余时间：{int(self.time_remaining)}s", FONT_SIZE_MEDIUM, (255, 100, 100))
         self.screen.blit(time_text, (SCREEN_WIDTH // 2 - 80, 15))
         
         hint = self.level_manager.get_hint()
         if hint:
-            hint_text = FONT_SMALL.render(hint, True, (150, 180, 200))
+            hint_text = render_text(hint, FONT_SIZE_SMALL, (150, 180, 200))
             hint_rect = hint_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT - 30))
             self.screen.blit(hint_text, hint_rect)
             
@@ -243,26 +244,26 @@ class Game:
         overlay.fill((0, 0, 0, 180))
         self.screen.blit(overlay, (0, 0))
         
-        title_text = FONT_LARGE.render(title, True, WHITE)
+        title_text = render_text(title, FONT_SIZE_LARGE, WHITE)
         title_rect = title_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 30))
         self.screen.blit(title_text, title_rect)
         
-        sub_text = FONT_SMALL.render(subtitle, True, GRAY)
+        sub_text = render_text(subtitle, FONT_SIZE_SMALL, GRAY)
         sub_rect = sub_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 20))
         self.screen.blit(sub_text, sub_rect)
         
     def render_victory(self):
         self.screen.fill((20, 25, 30))
         
-        title_text = FONT_TITLE.render("恭喜通关！", True, (200, 255, 200))
+        title_text = render_text("恭喜通关！", FONT_SIZE_TITLE, (200, 255, 200), bold=True)
         title_rect = title_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 3))
         self.screen.blit(title_text, title_rect)
         
-        sub_text = FONT_MEDIUM.render("你已完成所有关卡！", True, WHITE)
+        sub_text = render_text("你已完成所有关卡！", FONT_SIZE_MEDIUM, WHITE)
         sub_rect = sub_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
         self.screen.blit(sub_text, sub_rect)
         
-        hint_text = FONT_SMALL.render("按 ENTER 或 空格 返回主菜单", True, GRAY)
+        hint_text = render_text("按 ENTER 或 空格 返回主菜单", FONT_SIZE_SMALL, GRAY)
         hint_rect = hint_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 60))
         self.screen.blit(hint_text, hint_rect)
         
