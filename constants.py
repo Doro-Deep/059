@@ -1,0 +1,55 @@
+import pygame
+
+pygame.init()
+
+SCREEN_WIDTH = 800
+SCREEN_HEIGHT = 600
+TILE_SIZE = 50
+FPS = 60
+
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+GRAY = (100, 100, 100)
+DARK_GRAY = (50, 50, 50)
+RED = (220, 80, 80)
+GREEN = (80, 220, 80)
+BLUE = (80, 80, 220)
+YELLOW = (220, 220, 80)
+
+COLOR_NAMES = {
+    'red': RED,
+    'green': GREEN,
+    'blue': BLUE,
+    'yellow': YELLOW
+}
+
+COLOR_CYCLE = ['red', 'green', 'blue', 'yellow']
+
+TILE_EMPTY = 0
+TILE_WALL = 1
+TILE_PLAYER_START = 2
+TILE_PORTAL = 3
+TILE_GATE_RED = 10
+TILE_GATE_GREEN = 11
+TILE_GATE_BLUE = 12
+TILE_GATE_YELLOW = 13
+TILE_TRAP_RED = 20
+TILE_TRAP_GREEN = 21
+TILE_TRAP_BLUE = 22
+TILE_TRAP_YELLOW = 23
+
+GATE_COLOR_MAP = {
+    TILE_GATE_RED: 'red',
+    TILE_GATE_GREEN: 'green',
+    TILE_GATE_BLUE: 'blue',
+    TILE_GATE_YELLOW: 'yellow'
+}
+
+TRAP_COLOR_MAP = {
+    TILE_TRAP_RED: 'red',
+    TILE_TRAP_GREEN: 'green',
+    TILE_TRAP_BLUE: 'blue',
+    TILE_TRAP_YELLOW: 'yellow'
+}
+
+MOVE_SPEED = 0.15
